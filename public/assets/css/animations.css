@@ -1,0 +1,620 @@
+/**
+ * animations.css — Vaultory × Web3Bento Design System & Motion Language for AlpetBizz
+ */
+
+:root {
+    --bg-canvas: #0a0d07;
+    --bg-card: #12170d;
+    --bg-elevated: #181f11;
+    --bg-muted: #1e2615;
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-hover: rgba(196, 255, 13, 0.34);
+    --accent: #c4ff0d;
+    --accent-ink: #152208;
+    --accent-2: #c084fc;
+    --text-main: #f4f7f0;
+    --text-muted: #9aa68e;
+    --ease-bento: cubic-bezier(0.22, 1, 0.36, 1);
+    color-scheme: dark;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html, body {
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+
+.font-sans, .font-mono {
+    font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+}
+
+.bento-tile-accent,
+.bento-tile-accent .font-mono,
+.bento-tile-accent .font-sans {
+    color: var(--accent-ink);
+}
+
+/* Ambient Subtle Mesh on App Background */
+body.bento-body {
+    background-color: var(--bg-canvas);
+    background-image:
+        radial-gradient(circle at 18% 12%, rgba(196, 255, 13, 0.065) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(192, 132, 252, 0.045) 0%, transparent 45%);
+    background-attachment: fixed;
+}
+
+/* ── App Scroll Reading Bar & Floating Scroll-to-Top ─ */
+#app-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    z-index: 9990;
+    background: linear-gradient(90deg, rgba(139, 195, 74, 0.8), #C4FF0D);
+    box-shadow: 0 0 10px rgba(196, 255, 13, 0.55);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease, width 0.08s linear;
+}
+
+#bento-scroll-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 70;
+    width: 42px;
+    height: 42px;
+    border-radius: 9999px;
+    border: 1px solid rgba(196, 255, 13, 0.35);
+    background: rgba(18, 23, 13, 0.9);
+    color: #C4FF0D;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.75), 0 0 20px -6px rgba(196, 255, 13, 0.25);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px) scale(0.9);
+    transition: opacity 0.28s var(--ease-bento), transform 0.28s var(--ease-bento), visibility 0.28s, background-color 0.2s ease, color 0.2s ease;
+}
+
+#bento-scroll-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+#bento-scroll-top:hover {
+    background: #C4FF0D;
+    color: #111906;
+    transform: translateY(-2px) scale(1.04);
+}
+
+/* ── Sidebar Navigation Micro-Interactions ─────────── */
+#app-sidebar nav a {
+    position: relative;
+    transition: background-color 0.24s var(--ease-bento), color 0.2s ease, transform 0.24s var(--ease-bento), box-shadow 0.28s var(--ease-bento);
+}
+
+#app-sidebar nav a:hover {
+    transform: translateX(3px);
+}
+
+#app-sidebar nav a svg {
+    transition: transform 0.25s var(--ease-bento);
+}
+
+#app-sidebar nav a:hover svg {
+    transform: scale(1.12);
+}
+
+/* ── Web3Bento Tile Shell + Interactive Cursor Spotlight ─ */
+.bento-tile {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: visible;
+    border-radius: 26px;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-card);
+    padding: 1.35rem;
+    color: var(--text-main);
+    transition: border-color 0.28s var(--ease-bento), transform 0.28s var(--ease-bento), box-shadow 0.3s var(--ease-bento);
+}
+
+.bento-tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 0%), rgba(196, 255, 13, 0.08), transparent 58%);
+    opacity: 0;
+    transition: opacity 0.32s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bento-tile:hover {
+    border-color: rgba(196, 255, 13, 0.22);
+}
+
+.bento-tile:hover::before {
+    opacity: 1;
+}
+
+@media (min-width: 640px) {
+    .bento-tile {
+        padding: 1.5rem;
+    }
+    .bento-tile-lg {
+        padding: 1.75rem;
+    }
+}
+
+.bento-tile-interactive:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.72), 0 0 28px -8px rgba(196, 255, 13, 0.16);
+}
+
+/* Solid Lime Accent Tile */
+.bento-tile-accent {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 26px;
+    background-color: var(--accent);
+    padding: 1.35rem;
+    color: var(--accent-ink);
+    transition: transform 0.28s var(--ease-bento), box-shadow 0.3s var(--ease-bento);
+}
+
+.bento-tile-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 44px -16px rgba(196, 255, 13, 0.38);
+}
+
+@media (min-width: 640px) {
+    .bento-tile-accent {
+        padding: 1.5rem;
+    }
+}
+
+/* ── Scroll Reveal & Staggered Bento Entrance ──────── */
+.bento-reveal {
+    opacity: 0;
+    transform: translateY(20px) scale(0.986);
+    transition: opacity 0.56s var(--ease-bento) var(--stagger-delay, 0ms),
+                transform 0.56s var(--ease-bento) var(--stagger-delay, 0ms);
+}
+
+.bento-reveal.bento-revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Staggered Table Rows */
+.bento-row-reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.36s var(--ease-bento) var(--row-delay, 0ms),
+                transform 0.36s var(--ease-bento) var(--row-delay, 0ms),
+                background-color 0.15s ease;
+}
+
+.bento-row-reveal.bento-row-shown {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Dashboard PnL Bar Wave & Gauge Sweep */
+.pnl-bar-rise {
+    transform-origin: bottom;
+    animation: orbit-pop 0.55s var(--ease-bento) var(--bar-delay, 0ms) both;
+}
+
+#bento-gauge-arc {
+    transition: stroke-dashoffset 0.9s var(--ease-bento);
+}
+
+#bento-gauge-needle {
+    transition: transform 0.9s var(--ease-bento);
+}
+
+/* ── SPA Progress Shimmer & View Transitions ───────── */
+@keyframes spaShimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+#spa-progress-bar {
+    background: linear-gradient(90deg, #8BC34A 0%, #C4FF0D 45%, #f0ffb0 55%, #C4FF0D 75%, #8BC34A 100%) !important;
+    background-size: 200% 100% !important;
+    animation: spaShimmer 1.2s linear infinite;
+}
+
+/* Web3Bento Pill Switcher */
+.bento-pills {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: 9999px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.03);
+    padding: 3px;
+    gap: 2px;
+    scrollbar-width: none;
+}
+.bento-pills::-webkit-scrollbar {
+    display: none;
+}
+
+.bento-pill {
+    border-radius: 9999px;
+    padding: 0.3rem 0.68rem;
+    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: background-color 0.22s ease, color 0.22s ease, transform 0.18s var(--ease-bento);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.bento-pill:hover {
+    color: var(--text-main);
+}
+
+.bento-pill:active {
+    transform: scale(0.96);
+}
+
+.bento-pill.active {
+    background-color: var(--text-main);
+    color: var(--bg-canvas);
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn-lime {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 14px;
+    background-color: var(--accent);
+    color: #0b0e08;
+    font-weight: 600;
+    font-size: 0.925rem;
+    padding: 0.75rem 1.35rem;
+    transition: transform 0.2s var(--ease-bento), box-shadow 0.22s var(--ease-bento), filter 0.18s ease;
+    cursor: pointer;
+}
+
+.btn-lime::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 36%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: translateX(-140%) skewX(-18deg);
+    pointer-events: none;
+}
+
+.btn-lime:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 10px 28px -6px rgba(196, 255, 13, 0.42);
+    transform: translateY(-2px);
+}
+
+.btn-lime:hover::after {
+    animation: btnSheen 0.65s ease;
+}
+
+@keyframes btnSheen {
+    0% { transform: translateX(-140%) skewX(-18deg); }
+    100% { transform: translateX(260%) skewX(-18deg); }
+}
+
+.btn-lime:active {
+    transform: scale(0.97);
+}
+
+.btn-ghost-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 14px;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-elevated);
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.925rem;
+    padding: 0.75rem 1.35rem;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.18s var(--ease-bento);
+    cursor: pointer;
+}
+
+.btn-ghost-dark:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    color: var(--text-main);
+    background-color: var(--bg-muted);
+    transform: translateY(-1px);
+}
+
+.btn-ghost-dark:active {
+    transform: scale(0.98);
+}
+
+/* Tables inside Bento Tiles */
+.bento-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.bento-table thead {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.bento-table th {
+    padding: 0.9rem 1.25rem;
+    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+.bento-table tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background-color 0.15s ease;
+}
+
+.bento-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.bento-table tbody tr:hover {
+    background-color: rgba(196, 255, 13, 0.035);
+}
+
+.bento-table td {
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+}
+
+/* ══════════════════════════════════════════════════════════
+   CUSTOM BENTO DROPDOWN (<select> replacement UI)
+   ══════════════════════════════════════════════════════════ */
+.bento-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.bento-select-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.85rem;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.bento-select-trigger:hover {
+    border-color: rgba(196, 255, 13, 0.4);
+    background-color: #1c2514;
+}
+
+.bento-select-wrapper.open .bento-select-trigger,
+.bento-select-trigger:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(196, 255, 13, 0.15);
+    background-color: #1c2514;
+}
+
+.bento-select-chevron {
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.25s var(--ease-bento);
+}
+
+.bento-select-wrapper.open .bento-select-chevron {
+    transform: rotate(180deg);
+}
+
+.bento-select-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 90;
+    background-color: #151c0f;
+    border: 1px solid rgba(196, 255, 13, 0.28);
+    border-radius: 1rem;
+    padding: 0.4rem;
+    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.85), 0 0 25px -8px rgba(196, 255, 13, 0.15);
+    max-height: 240px;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.98);
+    transition: opacity 0.2s var(--ease-bento), transform 0.2s var(--ease-bento), visibility 0.2s;
+}
+
+.bento-select-wrapper.open .bento-select-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.bento-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #d5decb;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.bento-select-option:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+}
+
+.bento-select-option.selected {
+    background-color: rgba(196, 255, 13, 0.15);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes orbit-pop {
+    0% { transform: scaleY(0); opacity: 0.25; }
+    100% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes bentoTargetPulse {
+    0% {
+        border-color: rgba(196, 255, 13, 0.85);
+        box-shadow: 0 0 0 3px rgba(196, 255, 13, 0.25), 0 0 32px -6px rgba(196, 255, 13, 0.28);
+    }
+    100% {
+        border-color: var(--border-subtle);
+        box-shadow: 0 0 0 0 rgba(196, 255, 13, 0);
+    }
+}
+
+.bento-target-flash {
+    animation: bentoTargetPulse 1.1s var(--ease-bento) 1;
+}
+
+main > div {
+    animation: fadeInUp 0.38s var(--ease-bento) both;
+}
+
+/* Form Focus Glow */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(196, 255, 13, 0.14) !important;
+}
+
+/* Hide number input spinners */
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.no-spinner {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* SweetAlert2 Global Overlay & Bento Toast Theme */
+.swal2-container {
+    z-index: 10050 !important;
+}
+.swal-toast-bento {
+    border: 1px solid rgba(196, 255, 13, 0.35) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+}
+.swal2-timer-progress-bar {
+    background: #C4FF0D !important;
+}
+.swal2-icon.swal2-success [class^='swal2-success-line'] {
+    background-color: #C4FF0D !important;
+}
+.swal2-icon.swal2-success .swal2-success-ring {
+    border-color: rgba(196, 255, 13, 0.3) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #0a0d07;
+}
+::-webkit-scrollbar-thumb {
+    background: #252f1b;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #384728;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bento-reveal,
+    .bento-row-reveal,
+    .pnl-bar-rise,
+    main > div {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+    #bento-gauge-arc,
+    #bento-gauge-needle {
+        transition: none !important;
+    }
+}
